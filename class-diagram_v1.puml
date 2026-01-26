@@ -1,0 +1,48 @@
+@startuml
+
+class MatchScoreController
+class MatchesController
+class NewMatchController
+interface OngoingMatchesService
+interface FinishedMatchesPersistenceService
+interface MatchScoreCalculationService
+interface PlayerService
+class ActiveMatches
+
+NewMatchController <.. PlayerService
+NewMatchController <.. OngoingMatchesService
+MatchesController <.. FinishedMatchesPersistenceService
+MatchScoreController <.. OngoingMatchesService
+MatchScoreController <.. MatchScoreCalculationService
+MatchScoreController <.. FinishedMatchesPersistenceService
+OngoingMatchesService <.. ActiveMatches
+MatchScoreCalculationService <.. ActiveMatches
+
+interface OngoingMatchesService {
+    + startMatch(p1: Player, p2: Player): UUID
+    + requireActiveMatch(uuid: UUID): ActiveMatch
+    + finishMatch(uuid: UUID): ActiveMatch
+}
+
+interface MatchScoreCalculationService {
+    + pointWonBy(matchId: UUID, playerSide: PlayerSide)
+}
+
+class ActiveMatches {
+    - Map<UUID, ActiveMatch> matches
+    + create(match: ActiveMatch): UUID
+    + findById(uuid: UUID): ActiveMatch
+    + removeById(uuid: UUID): ActiveMatch
+}
+
+interface FinishedMatchesPersistenceService {
+    + saveFinishedMatch(match: Match)
+    + findMatches(playerName: String): List<Match>
+}
+
+interface PlayerService {
+    + save(player: Player)
+    + find(name: String): Player
+}
+
+@enduml
