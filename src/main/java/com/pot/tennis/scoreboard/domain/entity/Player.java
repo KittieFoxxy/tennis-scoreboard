@@ -21,7 +21,7 @@ public class Player {
     @NotBlank(message = "Player name cannot be empty.")
     @Size(min = 2, max = 30, message = "Name must be between {min} and {max} characters.")
     @Pattern(
-            regexp = "^$|^[\\p{L}]+(\\s[\\p{L}]+)*$",
+            regexp = "^$|^[\\p{L}]+([\\s-][\\p{L}]+)*$",
             message = "Player's name must contain only letters"
     )
     @Column(unique = true, nullable = false)
