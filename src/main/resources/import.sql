@@ -1,0 +1,24 @@
+INSERT INTO PLAYERS (name) VALUES ('Roger Federer'), ('Rafael Nadal'), ('Novak Djokovic'), ('Carlos Alcaraz');
+INSERT INTO PLAYERS (name) VALUES ('Daniil Medvedev'), ('Jannik Sinner'), ('Alexander Zverev'), ('Casper Ruud');
+INSERT INTO PLAYERS (name) VALUES ('Stefanos Tsitsipas'), ('Holger Rune');
+
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (1, 2, 1);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (3, 4, 3);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (5, 6, 6);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (7, 8, 7);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (9, 10, 10);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (1, 3, 3);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (2, 4, 2);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (5, 7, 5);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (6, 8, 6);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (9, 1, 1);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (10, 2, 2);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (3, 5, 5);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (4, 6, 6);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (7, 9, 9);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (8, 10, 8);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (1, 5, 1);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (2, 6, 6);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (3, 7, 3);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (4, 8, 8);
+INSERT INTO MATCHES (player1_id, player2_id, winner_id) VALUES (2, 3, 3);

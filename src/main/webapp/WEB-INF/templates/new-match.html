@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Match</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="new-match">
+    <h1>New Match</h1>
+    <div class="error-box"
+         th:if="${errors != null and errors['global'] != null}"
+         th:text="${errors['global']}">
+    </div>
+
+    <form th:action="@{/new-match}" method="post">
+        <div class="form-row">
+            <label>Player 1:<input type="text" name="playerOneName" required th:value="${playerOneName}"></label>
+            <div class="field-error"
+                 th:if="${errors != null and errors['p1Name'] != null}">
+                <div th:each="msg : ${errors['p1Name']}" th:text="${msg}"></div>
+            </div>
+        </div>
+        <div class="form-row">
+            <label>Player 2:<input type="text" name="playerTwoName" required th:value="${playerTwoName}"></label>
+            <div class="field-error"
+                 th:if="${errors != null and errors['p2Name'] != null}">
+                <div th:each="msg : ${errors['p2Name']}" th:text="${msg}"></div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Start Match</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

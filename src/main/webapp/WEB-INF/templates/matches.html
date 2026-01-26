@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Match results</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="matches">
+    <h1>Match results</h1>
+
+    <form class="filter-form" th:action="@{/matches}" method="get">
+        <input type="text"
+               name="filter_by_player_name"
+               placeholder="Filter by player name"
+               th:value="${filter}">
+        <button type="submit" class="btn">Search</button>
+        <a th:href="@{/matches}" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <div th:if="${#lists.isEmpty(finishedMatchViews)}" class="empty">
+        No matches found
+    </div>
+
+    <div th:if="${!#lists.isEmpty(finishedMatchViews)}" class="matches-list">
+
+        <!--<div class="matches-header">
+            <div>Player 1</div>
+            <div>Player 2</div>
+            <div>Winner</div>
+        </div>-->
+
+        <!--<div class="match-row" th:each="m : ${finishedMatchViews}">
+            <div class="cell">
+                <div class="label">Player 1</div>
+                <div class="value" th:text="${m.p1.name}">Player 1</div>
+            </div>
+
+            <div class="cell">
+                <div class="label">Player 2</div>
+                <div class="value" th:text="${m.p2.name}">Player 2</div>
+            </div>
+
+            <div class="cell">
+                <div class="label">Winner</div>
+                <div class="value winner-cell"
+                     th:text="${m.winner != null ? m.winner.name : '-'}">
+                    Winner
+                </div>
+            </div>
+        </div>-->
+        <div class="matches-header">
+            <div>Player 1</div>
+            <div>Player 2</div>
+        </div>
+
+        <div class="match-row" th:each="m : ${finishedMatchViews}">
+
+            <div class="cell"
+                 th:classappend="${m.winner != null and m.winner.id == m.p1.id} ? ' winner' : ''">
+                <div class="label">Player 1</div>
+                <div class="value" th:text="${m.p1.name}">Player 1</div>
+            </div>
+
+            <div class="cell"
+                 th:classappend="${m.winner != null and m.winner.id == m.p2.id} ? ' winner' : ''">
+                <div class="label">Player 2</div>
+                <div class="value" th:text="${m.p2.name}">Player 2</div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <div class="pager" th:if="${totalPages > 1}">
+        <a class="btn btn-secondary btn-page"
+           th:classappend="${page <= 1} ? ' btn-disabled' : ''"
+           th:href="@{/matches(page=${page - 1}, filter_by_player_name=${filter})}">
+            Prev
+        </a>
+
+        <span class="page-info">
+            Page <span th:text="${page}">1</span>
+            of <span th:text="${totalPages}">1</span>
+        </span>
+
+        <a class="btn btn-secondary btn-page"
+           th:classappend="${page >= totalPages} ? ' btn-disabled' : ''"
+           th:href="@{/matches(page=${page + 1}, filter_by_player_name=${filter})}">
+            Next
+        </a>
+    </div>
+
+    <div class="top-actions">
+        <a th:href="@{/}" class="btn btn-back">Back to menu</a>
+    </div>
+</div>
+
+</body>
+</html>
