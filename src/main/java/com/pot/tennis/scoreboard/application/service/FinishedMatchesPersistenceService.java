@@ -1,7 +1,6 @@
 package com.pot.tennis.scoreboard.application.service;
 
 import com.pot.tennis.scoreboard.application.match.ActiveMatch;
-import com.pot.tennis.scoreboard.domain.entity.Match;
 import com.pot.tennis.scoreboard.domain.entity.MatchWithTotalCount;
 import com.pot.tennis.scoreboard.domain.model.Score;
 

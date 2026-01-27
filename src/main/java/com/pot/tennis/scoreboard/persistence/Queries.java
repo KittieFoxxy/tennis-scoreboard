@@ -1,6 +1,5 @@
 package com.pot.tennis.scoreboard.persistence;
 
-import com.pot.tennis.scoreboard.domain.entity.Match;
 import com.pot.tennis.scoreboard.domain.entity.MatchWithTotalCount;
 import com.pot.tennis.scoreboard.domain.entity.Player;
 import org.hibernate.annotations.processing.Find;
@@ -23,15 +22,6 @@ interface Queries {
                 order by m.id desc
             """)
     List<MatchWithTotalCount> findMatchesByPlayerNameWithPagination(String playerName, Page page);
-
-    @HQL("""
-                select count(m)
-                from Match m
-                where (:playerName is null
-                       or lower(m.player1.name) like concat('%', lower(:playerName), '%')
-                       or lower(m.player2.name) like concat('%', lower(:playerName), '%'))
-            """)
-    long countMatchesByPlayerName(String playerName);
 
     @Find
     Optional<Player> findPlayerByName(String name);
