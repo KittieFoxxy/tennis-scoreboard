@@ -25,32 +25,6 @@
     </div>
 
     <div th:if="${!#lists.isEmpty(finishedMatchViews)}" class="matches-list">
-
-        <!--<div class="matches-header">
-            <div>Player 1</div>
-            <div>Player 2</div>
-            <div>Winner</div>
-        </div>-->
-
-        <!--<div class="match-row" th:each="m : ${finishedMatchViews}">
-            <div class="cell">
-                <div class="label">Player 1</div>
-                <div class="value" th:text="${m.p1.name}">Player 1</div>
-            </div>
-
-            <div class="cell">
-                <div class="label">Player 2</div>
-                <div class="value" th:text="${m.p2.name}">Player 2</div>
-            </div>
-
-            <div class="cell">
-                <div class="label">Winner</div>
-                <div class="value winner-cell"
-                     th:text="${m.winner != null ? m.winner.name : '-'}">
-                    Winner
-                </div>
-            </div>
-        </div>-->
         <div class="matches-header">
             <div>Player 1</div>
             <div>Player 2</div>
