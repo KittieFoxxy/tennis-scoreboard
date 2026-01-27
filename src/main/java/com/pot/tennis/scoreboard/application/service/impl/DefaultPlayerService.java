@@ -16,13 +16,18 @@ class DefaultPlayerService implements PlayerService {
     @Override
     public Player findOrRegisterPlayer(String name) {
         return sessionFactory.fromTransaction(session -> {
-            Player player = Queries_.findPlayerByName(session, name).orElseGet(() -> {
-                Player newPlayer = new Player();
-                newPlayer.setName(name);
-                return newPlayer;
-            });
-            session.persist(player);
-            return player;
+            Player p = new Player();
+            p.setName(name);
+
+            try {
+                session.persist(p);
+                session.flush();
+                return p;
+            } catch (org.hibernate.exception.ConstraintViolationException e) {
+                session.clear();
+                return Queries_.findPlayerByName(session, name)
+                        .orElseThrow(() -> e);
+            }
         });
     }
 }

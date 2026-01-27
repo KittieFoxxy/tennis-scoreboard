@@ -3,6 +3,7 @@ package com.pot.tennis.scoreboard.application.service.impl;
 import com.pot.tennis.scoreboard.application.match.ActiveMatch;
 import com.pot.tennis.scoreboard.application.service.FinishedMatchesPersistenceService;
 import com.pot.tennis.scoreboard.domain.entity.Match;
+import com.pot.tennis.scoreboard.domain.entity.MatchWithTotalCount;
 import com.pot.tennis.scoreboard.domain.entity.Player;
 import com.pot.tennis.scoreboard.domain.model.Score;
 import com.pot.tennis.scoreboard.persistence.Queries_;
@@ -36,7 +37,7 @@ class DefaultFinishedMatchesPersistenceService implements FinishedMatchesPersist
     }
 
     @Override
-    public List<Match> findMatches(String nameFilter, int pageNumber) {
+    public List<MatchWithTotalCount> findMatches(String nameFilter, int pageNumber) {
         return sessionFactory.fromTransaction(session ->
                 Queries_.findMatchesByPlayerNameWithPagination(
                         session,
@@ -47,10 +48,7 @@ class DefaultFinishedMatchesPersistenceService implements FinishedMatchesPersist
     }
 
     @Override
-    public int getTotalPages(String nameFilter) {
-        return sessionFactory.fromTransaction(session -> {
-            long total = Queries_.countMatchesByPlayerName(session, nameFilter);
-            return  (int) Math.max(1, (total + RESULTS_PER_PAGE - 1) / RESULTS_PER_PAGE);
-        });
+    public int getTotalPages(long totalCount) {
+        return  (int) Math.max(1, (totalCount + RESULTS_PER_PAGE - 1) / RESULTS_PER_PAGE);
     }
 }
