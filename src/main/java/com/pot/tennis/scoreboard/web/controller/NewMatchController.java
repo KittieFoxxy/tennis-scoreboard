@@ -40,33 +40,42 @@ public class NewMatchController extends BaseServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String p1Name = NameNormalizer.normalize(request.getParameter("playerOneName"));
-        String p2Name = NameNormalizer.normalize(request.getParameter("playerTwoName"));
-        NewMatchPayload payload = new NewMatchPayload(p1Name, p2Name);
+        NewMatchPayload payload = new NewMatchPayload(
+                NameNormalizer.normalize(request.getParameter("playerOneName")),
+                NameNormalizer.normalize(request.getParameter("playerTwoName"))
+        );
 
         Set<ConstraintViolation<NewMatchPayload>> violations = validator.validate(payload);
-
         if (!violations.isEmpty()) {
-            Map<String, String> errors = new HashMap<>();
-            for (ConstraintViolation<NewMatchPayload> v : violations) {
-                String key = v.getPropertyPath().toString();
-                if (key == null || key.isBlank()) key = "global";
-
-                errors.putIfAbsent(key, v.getMessage());
-            }
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            render(request, response, "new-match", Map.of(
-                    "errors", errors,
-                    "playerOneName", payload.p1Name() != null ? payload.p1Name() : "",
-                    "playerTwoName", payload.p2Name() != null ? payload.p2Name() : ""
-            ));
+            renderFormWithErrors(response, payload, violations, request);
             return;
         }
 
-        Player player1 = playerService.findOrRegisterPlayer(payload.p1Name().strip());
-        Player player2 = playerService.findOrRegisterPlayer(payload.p2Name().strip());
+        Player player1 = playerService.findOrRegisterPlayer(payload.p1Name());
+        Player player2 = playerService.findOrRegisterPlayer(payload.p2Name());
         UUID newMatchId = ongoingMatchesService.startMatch(player1, player2);
 
         response.sendRedirect(request.getContextPath() + "/match-score?uuid=" + newMatchId);
+    }
+
+    private void renderFormWithErrors(HttpServletResponse response,
+                                      NewMatchPayload payload,
+                                      Set<ConstraintViolation<NewMatchPayload>> violations,
+                                      HttpServletRequest request) throws IOException {
+
+        Map<String, String> errors = new HashMap<>();
+        for (ConstraintViolation<NewMatchPayload> v : violations) {
+            String key = v.getPropertyPath() == null ? "" : v.getPropertyPath().toString();
+            if (key.isBlank()) key = "global";
+            errors.putIfAbsent(key, v.getMessage());
+        }
+
+        Map<String, Object> model = new HashMap<>();
+        model.put("errors", errors);
+        model.put("playerOneName", payload.p1Name() == null ? "" : payload.p1Name());
+        model.put("playerTwoName", payload.p2Name() == null ? "" : payload.p2Name());
+
+        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        render(request, response, "new-match", model);
     }
 }

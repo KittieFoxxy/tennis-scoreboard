@@ -4,8 +4,10 @@ import com.pot.tennis.scoreboard.application.match.ActiveMatch;
 import com.pot.tennis.scoreboard.application.service.FinishedMatchesPersistenceService;
 import com.pot.tennis.scoreboard.application.service.MatchScoreCalculationService;
 import com.pot.tennis.scoreboard.application.service.OngoingMatchesService;
+import com.pot.tennis.scoreboard.domain.entity.Player;
 import com.pot.tennis.scoreboard.domain.model.PlayerSide;
 import com.pot.tennis.scoreboard.domain.model.Score;
+import com.pot.tennis.scoreboard.web.mapper.MatchMapper;
 import com.pot.tennis.scoreboard.web.view.MatchResultView;
 import com.pot.tennis.scoreboard.web.view.MatchScoreView;
 import jakarta.servlet.ServletConfig;
@@ -25,6 +27,7 @@ public class MatchScoreController extends BaseServlet {
     private OngoingMatchesService ongoingMatchesService;
     private MatchScoreCalculationService scoreService;
     private FinishedMatchesPersistenceService finishedMatchesService;
+    private final MatchMapper matchMapper = MatchMapper.INSTANCE;
 
     @Override
     public void init(ServletConfig config) throws ServletException {
@@ -48,12 +51,8 @@ public class MatchScoreController extends BaseServlet {
             render(request, response, "404");
             return;
         }
-        MatchScoreView view = new MatchScoreView(matchUuid,
-                activeMatch.player1(),
-                activeMatch.player2(),
-                activeMatch.score()
-        );
-        render(request, response, "match-score", Map.of("view", view));
+        MatchScoreView scoreView = matchMapper.toScoreView(matchUuid, activeMatch);
+        render(request, response, "match-score", Map.of("view", scoreView));
     }
 
     @Override
@@ -75,10 +74,8 @@ public class MatchScoreController extends BaseServlet {
         }
         ActiveMatch finishedMatch = ongoingMatchesService.finishMatch(matchId);
         finishedMatchesService.saveFinishedMatch(finishedMatch, state);
-        MatchResultView view = new MatchResultView(finishedMatch.player1(),
-                finishedMatch.player2(),
-                finishedMatch.winner(winner),
-                finishedMatch.score());
-        render(request, response, "match-result", Map.of("view", view));
+        Player winnerPlayer = finishedMatch.winner(winner);
+        MatchResultView resultView = matchMapper.toResultView(finishedMatch, winnerPlayer);
+        render(request, response, "match-result", Map.of("view", resultView));
     }
 }
